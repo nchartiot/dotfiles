@@ -12,7 +12,7 @@ hl.env("GDK_SCALE", "2")
 -- ───────────────────────────────────────────────
 hl.monitor({
   output = "",
-  mode = "preferred",
+  mode = "2880x1920@120",
   position = "auto",
   scale = "auto",
 })

@@ -9,7 +9,7 @@
   "quality": "very_high",
   "colorRange": "limited",
   "showCursor": true,
-  "copyToClipboard": false,
+  "copyToClipboard": true,
   "audioSource": "default_output",
   "videoSource": "portal",
   "resolution": "original",

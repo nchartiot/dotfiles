@@ -8,8 +8,12 @@ local webapp = "uwsm app -- chromium --new-window --ozone-platform=wayland --app
 hl.bind("SUPER + return", hl.dsp.exec_cmd(terminal), { description = "Terminal" })
 hl.bind("SUPER + T", hl.dsp.exec_cmd(terminal .. " -e btop"), { description = "Activity" })
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock" })
-hl.bind("PRINT", hl.dsp.exec_cmd("wayfreeze & sleep 0.1 && grimblast copy area; pkill wayfreeze"),
-  { description = "Screenshot region to clipboard" })
+-- HyprCapture is loaded by `hyprpm reload` (see autostart.lua); until it is, PRINT loads it
+if hl.plugin and hl.plugin.hyprcapture then
+  hl.bind("PRINT", hl.plugin.hyprcapture.open_editor, { description = "Screenshot + editor (HyprCapture)" })
+else
+  hl.bind("PRINT", hl.dsp.exec_cmd("hyprpm reload -n"), { description = "Load HyprCapture plugin" })
+end
 hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t"), { description = "Show notifications" })
 
 -- ───────────────────────────────────────────────
@@ -128,7 +132,7 @@ hl.bind("ALT + XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 1%-"),
 -- ───────────────────────────────────────────────
 -- Input method switching
 -- ───────────────────────────────────────────────
-hl.bind("CTRL + SHIFT + SHIFT", hl.dsp.exec_cmd("fcitx5-remote -t"), { description = "Switch keyboard layout" })
+hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), { description = "Switch keyboard layout" })
 
 -- ───────────────────────────────────────────────
 -- Lid switch

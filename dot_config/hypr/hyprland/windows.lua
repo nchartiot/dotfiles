@@ -34,6 +34,14 @@ hl.window_rule({
   match = { tag = "pip" },
 })
 
+-- Zen Browser "Little Zen" popup windows (same class as the main window,
+-- but they open with the initial title "Little Zen")
+hl.window_rule({
+  name = "little-zen",
+  float = true,
+  match = { class = "^zen$", initial_title = "^Little Zen$" },
+})
+
 -- ───────────────────────────────────────────────
 -- General appearance
 -- ───────────────────────────────────────────────

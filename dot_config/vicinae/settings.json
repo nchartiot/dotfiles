@@ -17,7 +17,7 @@
    },
    "theme": {
       "dark": {
-         "name": "vicinae-dark"
+         "name": "catppuccin-mocha"
       }
    },
    "launcher_window": {
@@ -30,6 +30,11 @@
       }
    },
    "providers": {
+      "@dagimg-dot/store.vicinae.wifi-commander": {
+         "preferences": {
+            "network-cli-tool": "nmcli"
+         }
+      },
       "applications": {
          "preferences": {
             "paths": [

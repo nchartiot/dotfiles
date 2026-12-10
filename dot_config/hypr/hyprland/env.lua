@@ -34,7 +34,7 @@ hl.env("GTK_USE_PORTAL", "1")
 -- ───────────────────────────────────────────────
 -- XCompose file
 -- ───────────────────────────────────────────────
-hl.env("XCOMPOSEFILE", "~/.XCompose")
+hl.env("XCOMPOSEFILE", os.getenv("HOME") .. "/.XCompose")
 
 -- ───────────────────────────────────────────────
 -- XWayland scaling

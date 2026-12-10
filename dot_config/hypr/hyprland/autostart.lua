@@ -1,6 +1,9 @@
 -- Extra autostart processes.
 
 hl.on("hyprland.start", function()
+  -- Load hyprpm plugins (HyprCapture)
+  hl.exec_cmd("hyprpm reload -n")
+
   -- ───────────────────────────────────────────────
   -- System daemons
   -- ───────────────────────────────────────────────
@@ -12,7 +15,7 @@ hl.on("hyprland.start", function()
   -- ───────────────────────────────────────────────
   -- UI / shell
   -- ───────────────────────────────────────────────
-  hl.exec_cmd("qs -c noctalia-shell")
+  hl.exec_cmd("noctalia")
   hl.exec_cmd("vicinae server")
 
   -- ───────────────────────────────────────────────

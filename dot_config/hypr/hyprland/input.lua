@@ -6,6 +6,9 @@
 -- ───────────────────────────────────────────────
 hl.config({
   input = {
+    kb_layout = "us,us",
+    kb_variant = ",intl",
+
     repeat_rate = 40,
     repeat_delay = 600,
 
