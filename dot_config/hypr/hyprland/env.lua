@@ -19,7 +19,7 @@ hl.env("QT_STYLE_OVERRIDE", "kvantum")
 -- ───────────────────────────────────────────────
 hl.env("GDK_BACKEND", "wayland,x11,*")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
-hl.env("SDL_VIDEODRIVER", "wayland")
+hl.env("SDL_VIDEODRIVER", "wayland,x11") -- x11 fallback so SDL games without Wayland support still start
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
 hl.env("OZONE_PLATFORM", "wayland")
@@ -51,5 +51,6 @@ hl.config({
 hl.config({
   ecosystem = {
     no_update_news = true,
+    no_donation_nag = true,
   },
 })

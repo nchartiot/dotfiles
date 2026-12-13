@@ -31,7 +31,7 @@ hl.window_rule({
   border_size = 0,
   opacity = "1 1",
   move = "((monitor_w*1)-window_w-40) ((monitor_h*0.04))",
-  match = { tag = "pip" },
+  match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
 })
 
 -- Zen Browser "Little Zen" popup windows (same class as the main window,
@@ -148,10 +148,36 @@ hl.layer_rule({
   match = { namespace = "vicinae" },
 })
 
+-- Noctalia v5 layer namespaces
 hl.layer_rule({
   name = "noctalia",
-  match = { namespace = "noctalia-background-.*$" },
+  match = {
+    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+  },
+  no_anim = true,
   ignore_alpha = 0.5,
   blur = true,
   blur_popups = true,
 })
+
+-- ───────────────────────────────────────────────
+-- Floating rules (carried over from the CachyOS config)
+-- ───────────────────────────────────────────────
+hl.window_rule({ match = { float = true }, persistent_size = true })
+hl.window_rule({ match = { class = "^(.*[Cc]alc.*)$" }, float = true, size = { "max(monitor_w, monitor_h)*0.17", "min(monitor_w, monitor_h)*0.43" } })
+hl.window_rule({ match = { class = "^(.*swash)$", title = "^(Swash)$" }, float = true, min_size = { "max(monitor_w, monitor_h)*0.35", "min(monitor_w, monitor_h)*0.35" } })
+hl.window_rule({ match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" }, float = true, size = { "monitor_w*0.70", "monitor_h*0.70" } })
+
+local floatMatches = {
+  { class = "^(kvantummanager|qt[56]ct|nwg-look)$" },
+  { class = "^(org.pulseaudio.pavucontrol|com.saivert.pwvucontrol|blueman-manager|nm-applet|nm-connection-editor)$" },
+  { title = "^(Winetricks.*|Protontricks.*)$" },
+  { title = "^(Open|Authentication Required|Add Folder to Workspace|Choose Files|Save As|Confirm to replace files|File Operation Progress)$" },
+  { initial_title = "^(Open File)$" },
+  { class = "^([Xx]dg-desktop-portal-gtk)$" },
+  { title = "^(File Upload|Choose wallpaper|Library)(.*)$" },
+  { class = "^(.*dialog.*)$" },
+  { title = "^(.*dialog.*)$" },
+  { class = "^(hyprland-share-picker)$" },
+}
+for _, m in ipairs(floatMatches) do hl.window_rule({ match = m, float = true }) end

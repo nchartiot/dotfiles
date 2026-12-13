@@ -1,0 +1,157 @@
+# Noctalia v5 config — translated from the old v4 settings.json.
+# GUI changes are saved to ~/.local/state/noctalia/settings.toml (not managed by chezmoi);
+# copy anything you want to keep into this file.
+
+{{- if eq .machine "desktop" }}
+
+[accessibility]
+ui_scale = 1.2
+{{- end }}
+
+[bar.default]
+position = "top"
+# Floating bar: 4px from the screen edges, all corners rounded, translucent
+margin_edge = 4
+margin_ends = 4
+radius = 12
+radius_top_left = 12
+radius_top_right = 12
+radius_bottom_left = 12
+radius_bottom_right = 12
+concave_edge_corners = false
+background_opacity = 0.4
+compositor_blur = true
+capsule = false
+widget_spacing = 6
+start = [ "workspaces" ]
+center = [ "clock" ]
+{{- if eq .machine "laptop" }}
+end = [ "tray", "network", "bluetooth", "keyboard_layout", "volume", "brightness", "battery", "control-center" ]
+{{- else }}
+end = [ "tray", "network", "bluetooth", "keyboard_layout", "volume", "control-center" ]
+{{- end }}
+
+[widget.workspaces]
+show_labels = true
+
+[widget.clock]
+format = "{:%H:%M - %a, %b %d}"
+
+[widget.keyboard_layout]
+hide_when_single_layout = true
+
+[control_center]
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "Catppuccin Lavender"
+sync_color_scheme = true
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "qt", "hyprland", "kitty", "alacritty" ]
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"
+fill_mode = "crop"
+
+[location]
+address = "novo hamburgo"
+
+[weather]
+enabled = true
+unit = "metric"
+
+[notification]
+position = "top_right"
+
+[osd]
+position = "bottom_center"
+
+# Replaces hypridle: lock after 15 min idle, screen off a minute later
+[idle]
+behavior_order = [ "lock", "screen-off" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 960.0
+
+[lockscreen]
+enabled = true
+fingerprint = true
+lock_before_suspend = true
+
+[shell]
+avatar_path = "~/.face"
+polkit_agent = true
+launch_apps_as_systemd_services = true
+settings_show_advanced = true
+clipboard_image_action_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+
+    [shell.screenshot]
+    copy_to_clipboard = false
+    pipe_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+    pipe_to_command = true
+    save_to_file = false
+
+    [shell.panel]
+    session_placement = "floating"
+    session_position = "center"
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 10.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 10.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 10.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 10.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"

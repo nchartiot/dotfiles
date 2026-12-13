@@ -1,20 +1,22 @@
 local terminal = "uwsm app -- ghostty"
 local browser = "uwsm app -- zen-browser"
 local webapp = "uwsm app -- chromium --new-window --ozone-platform=wayland --app"
+local noct = "noctalia msg "
 
 -- ───────────────────────────────────────────────
 -- Apps & system shortcuts
 -- ───────────────────────────────────────────────
 hl.bind("SUPER + return", hl.dsp.exec_cmd(terminal), { description = "Terminal" })
-hl.bind("SUPER + T", hl.dsp.exec_cmd(terminal .. " -e btop"), { description = "Activity" })
-hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock" })
--- HyprCapture is loaded by `hyprpm reload` (see autostart.lua); until it is, PRINT loads it
+hl.bind("SUPER + L", hl.dsp.exec_cmd(noct .. "session lock"), { description = "Lock" })
+-- HyprCapture is loaded by `hyprpm reload` (see autostart.lua) when hyprpm is available;
+-- otherwise fall back to Noctalia's region screenshot.
 if hl.plugin and hl.plugin.hyprcapture then
   hl.bind("PRINT", hl.plugin.hyprcapture.open_editor, { description = "Screenshot + editor (HyprCapture)" })
 else
-  hl.bind("PRINT", hl.dsp.exec_cmd("hyprpm reload -n"), { description = "Load HyprCapture plugin" })
+  hl.bind("PRINT", hl.dsp.exec_cmd(noct .. "screenshot-region"), { description = "Screenshot region" })
 end
-hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t"), { description = "Show notifications" })
+hl.bind("SUPER + N", hl.dsp.exec_cmd(noct .. "panel-toggle control-center notifications"),
+  { description = "Show notifications" })
 
 -- ───────────────────────────────────────────────
 -- Menus & pickers
@@ -48,21 +50,27 @@ hl.bind("SUPER + SHIFT + right", hl.dsp.window.swap({ direction = "right" }),
 hl.bind("SUPER + SHIFT + up", hl.dsp.window.swap({ direction = "up" }), { description = "Swap window up" })
 hl.bind("SUPER + SHIFT + down", hl.dsp.window.swap({ direction = "down" }), { description = "Swap window down" })
 
-hl.bind("ALT + Tab", function() hl.dispatch("cyclenext") end, { description = "Cycle to next window" })
-hl.bind("ALT + SHIFT + Tab", function() hl.dispatch("cyclenext prev") end, { description = "Cycle to prev window" })
-hl.bind("ALT + Tab", function() hl.dispatch("bringactivetotop") end, { description = "Reveal active window on top" })
-hl.bind("ALT + SHIFT + Tab", function() hl.dispatch("bringactivetotop") end,
-  { description = "Reveal active window on top" })
+-- Cycle windows and raise the newly focused one
+hl.bind("ALT + Tab", function()
+  hl.dispatch(hl.dsp.window.cycle_next())
+  hl.dispatch(hl.dsp.window.bring_to_top())
+end, { description = "Cycle to next window" })
+hl.bind("ALT + SHIFT + Tab", function()
+  hl.dispatch(hl.dsp.window.cycle_next({ next = false }))
+  hl.dispatch(hl.dsp.window.bring_to_top())
+end, { description = "Cycle to prev window" })
 
 -- ───────────────────────────────────────────────
--- Resize active window
+-- Resize active window (code:20 = minus, code:21 = equal)
 -- ───────────────────────────────────────────────
-hl.bind("SUPER + code:20", function() hl.dispatch("resizeactive -100 0") end, { description = "Expand window left" })
-hl.bind("SUPER + code:21", function() hl.dispatch("resizeactive 100 0") end, { description = "Shrink window left" })
-hl.bind("SUPER + SHIFT + code:20", function() hl.dispatch("resizeactive 0 -100") end,
-  { description = "Shrink window up" })
-hl.bind("SUPER + SHIFT + code:21", function() hl.dispatch("resizeactive 0 100") end,
-  { description = "Expand window down" })
+hl.bind("SUPER + code:20", hl.dsp.window.resize({ x = -100, y = 0, relative = true }),
+  { repeating = true, description = "Shrink window horizontally" })
+hl.bind("SUPER + code:21", hl.dsp.window.resize({ x = 100, y = 0, relative = true }),
+  { repeating = true, description = "Expand window horizontally" })
+hl.bind("SUPER + SHIFT + code:20", hl.dsp.window.resize({ x = 0, y = -100, relative = true }),
+  { repeating = true, description = "Shrink window vertically" })
+hl.bind("SUPER + SHIFT + code:21", hl.dsp.window.resize({ x = 0, y = 100, relative = true }),
+  { repeating = true, description = "Expand window vertically" })
 
 -- ───────────────────────────────────────────────
 -- Mouse controls
@@ -73,69 +81,38 @@ hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true, description
 -- ───────────────────────────────────────────────
 -- Workspaces
 -- ───────────────────────────────────────────────
-hl.bind("SUPER + 1", hl.dsp.focus({ workspace = 1 }))
-hl.bind("SUPER + 2", hl.dsp.focus({ workspace = 2 }))
-hl.bind("SUPER + 3", hl.dsp.focus({ workspace = 3 }))
-hl.bind("SUPER + 4", hl.dsp.focus({ workspace = 4 }))
-hl.bind("SUPER + 5", hl.dsp.focus({ workspace = 5 }))
-hl.bind("SUPER + 6", hl.dsp.focus({ workspace = 6 }))
-hl.bind("SUPER + 7", hl.dsp.focus({ workspace = 7 }))
-hl.bind("SUPER + 8", hl.dsp.focus({ workspace = 8 }))
-hl.bind("SUPER + 9", hl.dsp.focus({ workspace = 9 }))
-hl.bind("SUPER + SHIFT + 1", hl.dsp.window.move({ workspace = 1 }))
-hl.bind("SUPER + SHIFT + 2", hl.dsp.window.move({ workspace = 2 }))
-hl.bind("SUPER + SHIFT + 3", hl.dsp.window.move({ workspace = 3 }))
-hl.bind("SUPER + SHIFT + 4", hl.dsp.window.move({ workspace = 4 }))
-hl.bind("SUPER + SHIFT + 5", hl.dsp.window.move({ workspace = 5 }))
-hl.bind("SUPER + SHIFT + 6", hl.dsp.window.move({ workspace = 6 }))
-hl.bind("SUPER + SHIFT + 7", hl.dsp.window.move({ workspace = 7 }))
-hl.bind("SUPER + SHIFT + 8", hl.dsp.window.move({ workspace = 8 }))
-hl.bind("SUPER + SHIFT + 9", hl.dsp.window.move({ workspace = 9 }))
+for i = 1, 9 do
+  hl.bind("SUPER + " .. i, hl.dsp.focus({ workspace = i }))
+  hl.bind("SUPER + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+end
 
 hl.bind("SUPER + TAB", hl.dsp.focus({ workspace = "previous" }))
 
 -- ───────────────────────────────────────────────
--- Media controls
+-- Media controls (volume via wpctl, players via Noctalia; no playerctl needed)
 -- ───────────────────────────────────────────────
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"),
   { locked = true, repeating = true, description = "Volume up" })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
   { locked = true, repeating = true, description = "Volume down" })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-  { locked = true, repeating = true, description = "Mute" })
+  { locked = true, description = "Mute" })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-  { locked = true, repeating = true, description = "Mute microphone" })
+  { locked = true, description = "Mute microphone" })
 
 hl.bind("ALT + XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+"),
   { locked = true, repeating = true, description = "Volume up precise" })
 hl.bind("ALT + XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"),
   { locked = true, repeating = true, description = "Volume down precise" })
 
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true, description = "Next track" })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Pause" })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Play" })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true, description = "Previous track" })
-
--- ───────────────────────────────────────────────
--- Display & brightness
--- ───────────────────────────────────────────────
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"),
-  { locked = true, repeating = true, description = "Brightness up" })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"),
-  { locked = true, repeating = true, description = "Brightness down" })
-
-hl.bind("ALT + XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 1%+"),
-  { locked = true, repeating = true, description = "Brightness up precise" })
-hl.bind("ALT + XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 1%-"),
-  { locked = true, repeating = true, description = "Brightness down precise" })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd(noct .. "media next"), { locked = true, description = "Next track" })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd(noct .. "media toggle"), { locked = true, description = "Pause" })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd(noct .. "media toggle"), { locked = true, description = "Play" })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(noct .. "media previous"), { locked = true, description = "Previous track" })
 
 -- ───────────────────────────────────────────────
 -- Input method switching
 -- ───────────────────────────────────────────────
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), { description = "Switch keyboard layout" })
 
--- ───────────────────────────────────────────────
--- Lid switch
--- ───────────────────────────────────────────────
-hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("hyprlock --grace 0"), { locked = true })
-hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("hyprlock --grace 0"), { locked = true })
+-- Brightness keys and the lid switch are laptop-only: see hosts/laptop.lua

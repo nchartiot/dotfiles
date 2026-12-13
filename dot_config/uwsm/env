@@ -1,0 +1,18 @@
+# Session environment for UWSM-managed Hyprland (both machines)
+export BROWSER=zen-browser
+export QT_QPA_PLATFORM="wayland;xcb"
+export QT_QPA_PLATFORMTHEME="qt6ct"
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+export HYPRCURSOR_THEME="Bibata-Modern-Classic"
+export HYPRCURSOR_SIZE=24
+export XCURSOR_THEME="Bibata-Modern-Classic"
+export XCURSOR_SIZE=24
+
+# ssh-agent.socket (systemctl --user enable --now ssh-agent.socket)
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
+# NVIDIA (desktop) — uncomment if you hit rendering issues
+# export GBM_BACKEND=nvidia-drm
+# export __GLX_VENDOR_LIBRARY_NAME=nvidia
+# export LIBVA_DRIVER_NAME=nvidia
+# export __GL_GSYNC_ALLOWED=1
