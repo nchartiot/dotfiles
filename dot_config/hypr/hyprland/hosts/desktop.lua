@@ -27,17 +27,19 @@ hl.config({
 -- GBM_BACKEND=nvidia-drm  __GLX_VENDOR_LIBRARY_NAME=nvidia  LIBVA_DRIVER_NAME=nvidia
 
 -- ───────────────────────────────────────────────
--- Gaming: games open fullscreen on their own "gaming" workspace
+-- Gaming: games open fullscreen on workspace 3
 -- ───────────────────────────────────────────────
 local gamingApps = "^(steam_app.*|gamescope)$"
-local gamingWorkspace = "name:gaming"
+local gamingWorkspace = 3
 
-hl.workspace_rule({ workspace = gamingWorkspace, monitor = PRIMARY_MONITOR, default = true })
+hl.workspace_rule({ workspace = 1, monitor = PRIMARY_MONITOR, default = true }) -- boot on workspace 1
+hl.workspace_rule({ workspace = gamingWorkspace, monitor = PRIMARY_MONITOR })
 
 hl.window_rule({ match = { content = "game" }, workspace = gamingWorkspace })
 hl.window_rule({ match = { xdg_tag = "^(.*game.*)$" }, workspace = gamingWorkspace, fullscreen_state = 2, content = "game", sync_fullscreen = true })
 hl.window_rule({ match = { class = gamingApps }, workspace = gamingWorkspace })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
+hl.window_rule({ match = { class = "^(steam)$", title = "^(Steam Settings)$" }, float = true, center = true })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Launching\\.{3})$" }, float = true, center = true, workspace = gamingWorkspace })
 hl.window_rule({
   match = {
