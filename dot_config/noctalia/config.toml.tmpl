@@ -112,9 +112,9 @@ settings_show_advanced = true
 clipboard_image_action_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
 
     [shell.screenshot]
-    copy_to_clipboard = false
+    copy_to_clipboard = true
     pipe_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
-    pipe_to_command = true
+    pipe_to_command = false
     save_to_file = false
 
     [shell.panel]
