@@ -24,7 +24,8 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia", "vicinae server"]
+# System LC_TIME is es_ES; keep Noctalia dates in US English
+autostart = ["env LC_TIME=en_US.UTF-8 noctalia", "vicinae server"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
