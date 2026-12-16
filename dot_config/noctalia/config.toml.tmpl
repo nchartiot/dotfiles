@@ -73,7 +73,9 @@ directory = "~/Pictures/Wallpapers"
 fill_mode = "crop"
 
 [location]
-address = "novo hamburgo"
+# Locate from the public IP (via api.noctalia.dev); address is used when auto-locate is off
+auto_locate = true
+address = "Valencia, Spain"
 
 [weather]
 enabled = true
@@ -103,6 +105,78 @@ behavior_order = [ "lock", "screen-off" ]
 enabled = true
 fingerprint = true
 lock_before_suspend = true
+# hyprlock-style look: blurred wallpaper, big clock top-right, centered login box
+blur_intensity = 0.6
+tint_color = "surface"
+tint_intensity = 0.25
+{{- if eq .machine "desktop" }}
+
+# Widget positions are in logical pixels for HDMI-A-2 (2560x1440)
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-widget-time", "lockscreen-widget-date", "lockscreen-login-box@HDMI-A-2" ]
+
+    # Big time, top right (hyprlock: 90pt, 30px from the right edge)
+    [lockscreen_widgets.widget.lockscreen-widget-time]
+    type = "clock"
+    output = "HDMI-A-2"
+    cx = 2300.0
+    cy = 110.0
+    box_width = 460.0
+    box_height = 180.0
+
+        [lockscreen_widgets.widget.lockscreen-widget-time.settings]
+        clock_style = "digital"
+        format = "{:%H:%M}"
+        font_family = "JetBrainsMono Nerd Font"
+        color = "on_surface"
+        background = false
+        shadow = true
+
+    # Long date under the time
+    [lockscreen_widgets.widget.lockscreen-widget-date]
+    type = "clock"
+    output = "HDMI-A-2"
+    cx = 2190.0
+    cy = 225.0
+    box_width = 680.0
+    box_height = 56.0
+
+        [lockscreen_widgets.widget.lockscreen-widget-date.settings]
+        clock_style = "digital"
+        format = "{:%A, %d %B %Y}"
+        font_family = "JetBrainsMono Nerd Font"
+        color = "on_surface"
+        background = false
+        shadow = true
+
+    # Login box, centered like the hyprlock input field
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+    type = "login_box"
+    output = "HDMI-A-2"
+    cx = 1280.0
+    cy = 760.0
+    box_width = 810.0
+    box_height = 196.0
+    rotation = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+        layout = "regular"
+        background_color = "surface_container"
+        background_opacity = 0.7
+        background_radius = 24
+        input_opacity = 1.0
+        input_radius = 16
+        center_password_text = true
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+{{- end }}
 
 [shell]
 avatar_path = "~/.face"

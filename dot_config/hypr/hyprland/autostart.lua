@@ -10,6 +10,7 @@ hl.on("hyprland.start", function()
   -- ───────────────────────────────────────────────
   -- UI / shell
   -- ───────────────────────────────────────────────
-  hl.exec_cmd("noctalia")
+  -- System LC_TIME is es_ES; keep Noctalia dates in US English (formats are 24h)
+  hl.exec_cmd("env LC_TIME=en_US.UTF-8 noctalia")
   hl.exec_cmd("vicinae server")
 end)
