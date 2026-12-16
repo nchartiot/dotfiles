@@ -25,7 +25,7 @@ files = []
 #
 [general]
 # System LC_TIME is es_ES; keep Noctalia dates in US English
-autostart = ["env LC_TIME=en_US.UTF-8 noctalia", "vicinae server"]
+autostart = ["env LC_TIME=en_US.UTF-8 noctalia", "vicinae server", "/opt/zen-browser-bin/zen-bin", "steam", "discord"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
@@ -80,6 +80,8 @@ autostart = ["env LC_TIME=en_US.UTF-8 noctalia", "vicinae server"]
 
 [output.HDMI-A-2]
 mode = "2560x1440@120"
+# Keep workspaces 1-3 even when empty, so the default_workspace rules below always have a target.
+min_workspaces = 3
 
 # ==============================================================================
 # Appearance
@@ -243,7 +245,7 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-down"
 "Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+F1" = "window-focus-next"
 "Mod+Shift+Left" = "column-move-left"
 "Mod+Shift+Down" = "window-move-down"
@@ -329,7 +331,7 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 # their most recently focused row when focus leaves and later returns.
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
-# mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
+mode = "dwindle" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.333, 0.5, 0.667]
 
 # What a tiled or stacking window's own maximize button does: "column" uses
@@ -426,6 +428,19 @@ match.title = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
+
+# Default workspaces: Zen on 1, Steam and Discord on 2, Steam games on 3.
+[[window_rule]]
+match.app_id = "^zen$"
+default_workspace = 1
+
+[[window_rule]]
+match.app_id = ["^steam$", "^discord$"]
+default_workspace = 2
+
+[[window_rule]]
+match.app_id = "^steam_app_[0-9]+$"
+default_workspace = 3
 
 # Keep game menus inside their window; a focus or workspace keybind releases the pointer.
 # [[window_rule]]
