@@ -439,7 +439,8 @@ match.app_id = ["^steam$", "^discord$"]
 default_workspace = 2
 
 [[window_rule]]
-match.app_id = "^steam_app_[0-9]+$"
+# Proton games report steam_app_<id>; native Linux games report their own ID, so list those here.
+match.app_id = ["^steam_app_[0-9]+$", "^dota2$"]
 default_workspace = 3
 
 # Keep game menus inside their window; a focus or workspace keybind releases the pointer.
