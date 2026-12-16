@@ -438,6 +438,12 @@ default_workspace = 1
 match.app_id = ["^steam$", "^discord$"]
 default_workspace = 2
 
+# Steam's settings and friends list are small utility windows: float them.
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = ["^Steam Settings$", "^Friends List$"]
+default_floating = true
+
 [[window_rule]]
 # Proton games report steam_app_<id>; native Linux games report their own ID, so list those here.
 match.app_id = ["^steam_app_[0-9]+$", "^dota2$"]
