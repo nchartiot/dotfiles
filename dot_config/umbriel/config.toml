@@ -245,12 +245,17 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-down"
 "Mod+K" = "window-focus-up"
-"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+L" = "window-focus-right"
+"Ctrl+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+F1" = "window-focus-next"
 "Mod+Shift+Left" = "column-move-left"
 "Mod+Shift+Down" = "window-move-down"
 "Mod+Shift+Up" = "window-move-up"
 "Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
 
 # Window state and layout
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
