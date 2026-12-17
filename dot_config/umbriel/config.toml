@@ -80,8 +80,8 @@ autostart = ["env LC_TIME=en_US.UTF-8 noctalia", "vicinae server", "/opt/zen-bro
 
 [output.HDMI-A-2]
 mode = "2560x1440@120"
-# Keep workspaces 1-3 even when empty, so the default_workspace rules below always have a target.
-min_workspaces = 3
+# Fixed workspaces 1-9: empty ones stay in place instead of later ones shifting down.
+workspaces = 9
 
 # ==============================================================================
 # Appearance
@@ -314,15 +314,15 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 "Mod+7" = "workspace-switch --index 7"
 "Mod+8" = "workspace-switch --index 8"
 "Mod+9" = "workspace-switch --index 9"
-"Mod+Shift+1" = "window-move-to-workspace --index 1"
-"Mod+Shift+2" = "window-move-to-workspace --index 2"
-"Mod+Shift+3" = "window-move-to-workspace --index 3"
-"Mod+Shift+4" = "window-move-to-workspace --index 4"
-"Mod+Shift+5" = "window-move-to-workspace --index 5"
-"Mod+Shift+6" = "window-move-to-workspace --index 6"
-"Mod+Shift+7" = "window-move-to-workspace --index 7"
-"Mod+Shift+8" = "window-move-to-workspace --index 8"
-"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Shift+1" = "window-move-to-workspace-silent --index 1"
+"Mod+Shift+2" = "window-move-to-workspace-silent --index 2"
+"Mod+Shift+3" = "window-move-to-workspace-silent --index 3"
+"Mod+Shift+4" = "window-move-to-workspace-silent --index 4"
+"Mod+Shift+5" = "window-move-to-workspace-silent --index 5"
+"Mod+Shift+6" = "window-move-to-workspace-silent --index 6"
+"Mod+Shift+7" = "window-move-to-workspace-silent --index 7"
+"Mod+Shift+8" = "window-move-to-workspace-silent --index 8"
+"Mod+Shift+9" = "window-move-to-workspace-silent --index 9"
 # Scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Space" = { action = "spawn vicinae toggle", repeat = false }
@@ -572,6 +572,12 @@ blur_popups = true
 # keep the cached wallpaper blur.
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# Vicinae floats over windows: blur the live content behind it, not the cached
+# wallpaper blur (which looks like a hole punched through the window).
+[[layer_rule]]
+match.namespace = "^vicinae-zone$"
 blur_optimized = false
 
 # ==============================================================================
