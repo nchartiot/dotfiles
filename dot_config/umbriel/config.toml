@@ -430,9 +430,18 @@ default_focused = false
 default_pinned = true
 
 # Default workspaces: Zen on 1, Steam and Discord on 2, Steam games on 3.
+# Main Zen windows only: their title is "Zen Browser" / "… — Zen Browser".
+# Little Zen opens titled "Little Zen", so it stays on the current workspace.
 [[window_rule]]
 match.app_id = "^zen$"
+match.title = "Zen Browser$"
 default_workspace = 1
+
+# Little Zen popup windows always open floating.
+[[window_rule]]
+match.app_id = "^zen$"
+match.title = "^Little Zen"
+default_floating = true
 
 [[window_rule]]
 match.app_id = ["^steam$", "^discord$"]
