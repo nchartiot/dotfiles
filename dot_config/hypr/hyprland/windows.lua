@@ -155,7 +155,7 @@ hl.layer_rule({
     namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
   },
   no_anim = true,
-  ignore_alpha = 0.5,
+  ignore_alpha = 0.2, -- must stay below the bar's background_opacity (0.4), or blur is skipped
   blur = true,
   blur_popups = true,
 })
