@@ -14,3 +14,4 @@ if status is-interactive
   set -gx STARSHIP_CONFIG ~/.config/starship/starship.toml
   command -q starship; and starship init fish | source
 end
+set -gx PATH "$HOME/.source/bin" $PATH

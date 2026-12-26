@@ -65,3 +65,4 @@ alias mizu='z mizu && zellij --session mizu --layout mizu'
 
 # Vite+ bin (https://viteplus.dev)
 . "$HOME/.vite-plus/env"
+export PATH="$HOME/.source/bin:$PATH"
