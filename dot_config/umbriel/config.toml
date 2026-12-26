@@ -428,6 +428,8 @@ default_floating_size_px = { width = 940, height = 640 }
 [[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
+# Pinned: stays above other windows (fullscreen games included) and follows you across workspaces.
+default_pinned = true
 default_maximize = false
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
 # Uncomment both to keep focus on your current window when Picture-in-Picture opens or requests activation.
