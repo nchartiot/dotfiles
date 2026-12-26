@@ -5,7 +5,7 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 ## Restore
 
 ```bash
-chezmoi init --apply git@github.com:nchartiot/dotfiles.git
+chezmoi init --apply https://source.tanstack.com/@nchartiot/dotfiles.git
 ```
 
 On first init chezmoi asks which machine this is (`desktop` or `laptop`).
