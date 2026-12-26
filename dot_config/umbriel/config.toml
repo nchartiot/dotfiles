@@ -467,6 +467,10 @@ match.title = ["^Steam Settings$", "^Friends List$"]
 default_floating = true
 
 [[window_rule]]
+match.app_id = "^mpv$"
+default_floating = true
+
+[[window_rule]]
 # Proton games report steam_app_<id>; native Linux games report their own ID, so list those here.
 match.app_id = ["^steam_app_[0-9]+$", "^dota2$"]
 default_workspace = 3
