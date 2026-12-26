@@ -178,6 +178,10 @@ radius = 3
 # tiled_edge_resize = false # true resizes tiled windows by dragging their edges
 #
 [input.keyboard]
+# US and US International (dead keys); cycle with Ctrl+Shift+Escape.
+# ç via ' + c comes from ~/.XCompose.
+layout = "us,us"
+variant = ",intl"
 numlock_toggle = true
 
 # Focus can follow the pointer across tiled, floating, and pinned windows.
@@ -223,6 +227,7 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Ctrl+Shift+Escape" = { action = "keyboard-layout-next", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.

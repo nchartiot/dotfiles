@@ -1,0 +1,5 @@
+# Keep the system compose rules, then make ' + c give ç (like Windows US-International).
+include "%L"
+
+<dead_acute> <c> : "ç" ccedilla
+<dead_acute> <C> : "Ç" Ccedilla
