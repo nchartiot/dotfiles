@@ -460,11 +460,17 @@ default_floating = true
 match.app_id = ["^steam$", "^discord$"]
 default_workspace = 2
 
-# Steam's settings and friends list are small utility windows: float them.
+# Float every Steam window (chats, friends list, settings) except the main one.
+# Chats are titled after the friend, so they can't be matched by title; the
+# second rule wins because it comes later.
 [[window_rule]]
 match.app_id = "^steam$"
-match.title = ["^Steam Settings$", "^Friends List$"]
 default_floating = true
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = ["^Steam$", "^Steam Big Picture Mode$"]
+default_floating = false
 
 [[window_rule]]
 match.app_id = "^mpv$"
