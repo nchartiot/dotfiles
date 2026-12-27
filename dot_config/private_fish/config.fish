@@ -15,3 +15,4 @@ if status is-interactive
   command -q starship; and starship init fish | source
 end
 set -gx PATH "$HOME/.source/bin" $PATH
+fish_add_path -g "$HOME/.local/bin"
