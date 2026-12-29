@@ -338,6 +338,7 @@ follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses a
 # Scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Space" = { action = "spawn vicinae toggle", repeat = false }
+"Ctrl+Space" = { action = "spawn /home/nchartiot/Applications/switchblade-0.1.5-linux-x64.AppImage --show", repeat = false }
 "Mod+C" = { action = "spawn vicinae vicinae://launch/clipboard/history?toggle=true", repeat = false }
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Tab" = "workspace-focus-last"
