@@ -28,7 +28,7 @@ files = []
 autostart = ["env LC_TIME=en_US.UTF-8 noctalia", "vicinae server", "/opt/zen-browser-bin/zen-bin", "steam", "discord"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
-# xwayland_native_resolution = true
+xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
 # Turn this off to run your own manager, such as xsettingsd.
 # xwayland_xsettings = false
@@ -78,10 +78,17 @@ autostart = ["env LC_TIME=en_US.UTF-8 noctalia", "vicinae server", "/opt/zen-bro
 # color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
 # sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
 
-[output.HDMI-A-2]
-mode = "2560x1440@120"
+# Alienware AW3926QW, native 5K2K at its maximum refresh rate.
+[output.DP-4]
+mode = "5120x2160@165"
+scale = 1.6
+vrr = "fullscreen"
+hdr = "auto"
 # Fixed workspaces 1-9: empty ones stay in place instead of later ones shifting down.
 workspaces = 9
+
+[output.HDMI-A-2]
+mode = "2560x1440@120"
 
 # ==============================================================================
 # Appearance
